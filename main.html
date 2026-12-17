@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I'm sorry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,300&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --mist: #edf0f5;
+    --ink: #1f2433;
+    --dusk: #5b6b95;
+    --blush: #e9bdb5;
+    --soft: #fbfcfe;
+    --serif: "Fraunces", Georgia, serif;
+    --sans: "Instrument Sans", system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; }
+
+  html, body { height: 100%; }
+
+  body {
+    background: var(--mist);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.65;
+    display: grid;
+    place-items: center;
+    padding: 2rem 1.5rem;
+    overflow-x: hidden;
+    transition: background 1.4s ease;
+  }
+
+  body.forgiven { background: #f5e9e6; }
+
+  /* The one soft moving thing: a slow breathing glow behind the word */
+  .glow {
+    position: fixed;
+    top: 50%; left: 50%;
+    width: min(70vw, 620px);
+    aspect-ratio: 1;
+    translate: -50% -58%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 40%, var(--blush), transparent 68%);
+    opacity: .55;
+    filter: blur(40px);
+    animation: breathe 9s ease-in-out infinite;
+    pointer-events: none;
+    transition: background 1.4s ease;
+  }
+
+  body.forgiven .glow {
+    background: radial-gradient(circle at 40% 40%, #f3c9a8, transparent 68%);
+  }
+
+  @keyframes breathe {
+    0%, 100% { scale: .92; opacity: .45; }
+    50%      { scale: 1.08; opacity: .7; }
+  }
+
+  main {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 34rem;
+    text-align: center;
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(5.5rem, 24vw, 11rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--dusk);
+    margin-bottom: 2rem;
+  }
+
+  .message {
+    font-size: 1.0625rem;
+    color: var(--ink);
+    max-width: 30rem;
+    margin: 0 auto 1.25rem;
+  }
+
+  .sign {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 1.25rem;
+    color: var(--dusk);
+    margin-bottom: 1.5rem;
+  }
+
+  .spread {
+    margin-bottom: 2.5rem;
+    background: var(--blush);
+    border-color: var(--blush);
+    color: var(--ink);
+  }
+  .spread:hover { background: #e2a99f; border-color: #e2a99f; }
+  .spread .heart { color: #c2504f; }
+
+  .ask {
+    font-size: .95rem;
+    color: var(--dusk);
+    margin-bottom: 1rem;
+  }
+
+  .actions {
+    display: flex;
+    gap: .75rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  button {
+    font: inherit;
+    font-weight: 500;
+    padding: .8rem 1.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--dusk);
+    cursor: pointer;
+    transition: background .25s ease, color .25s ease, transform .25s ease;
+  }
+
+  .yes { background: var(--dusk); color: var(--soft); }
+  .yes:hover { background: var(--ink); border-color: var(--ink); }
+
+  .later { background: transparent; color: var(--dusk); }
+  .later:hover { background: rgba(91, 107, 149, .1); }
+
+  button:active { transform: scale(.97); }
+
+  button:focus-visible {
+    outline: 3px solid var(--blush);
+    outline-offset: 3px;
+  }
+
+  .reply {
+    min-height: 3.5rem;
+    margin-top: 1.75rem;
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 1.2rem;
+    color: var(--dusk);
+  }
+
+  /* Page-load: one gentle fade, nothing else moves on its own */
+  main > * { animation: arrive 1.6s ease both; }
+  main > *:nth-child(2) { animation-delay: .3s; }
+  main > *:nth-child(3) { animation-delay: .5s; }
+  main > *:nth-child(4) { animation-delay: .7s; }
+
+  @keyframes arrive { from { opacity: 0; } to { opacity: 1; } }
+
+  .songs {
+    margin-top: 3rem;
+    text-align: left;
+  }
+
+  .songs p.intro {
+    text-align: center;
+    color: var(--dusk);
+    font-size: .95rem;
+    margin-bottom: 1rem;
+  }
+
+  .track {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    padding: .85rem 1.1rem;
+    margin-bottom: .6rem;
+    background: rgba(251, 252, 254, .7);
+    border: 1px solid rgba(91, 107, 149, .25);
+    border-radius: 1rem;
+    color: var(--ink);
+    text-align: left;
+  }
+
+  .track:hover { background: var(--soft); }
+
+  .track .icon {
+    flex: none;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--dusk);
+    color: var(--soft);
+    display: grid;
+    place-items: center;
+    font-size: .8rem;
+  }
+
+  .track.playing .icon { background: var(--ink); }
+  .track.playing { border-color: var(--dusk); }
+
+  /* "sorry" words that pop up when the heart button is clicked */
+  .pop {
+    position: fixed;
+    z-index: 10;
+    pointer-events: none;
+    white-space: nowrap;
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    color: var(--dusk);
+    opacity: 0;
+    translate: -50% -50%;
+    animation: pop 3.2s ease-out forwards;
+  }
+  .pop .heart { color: #d9626a; font-style: normal; margin-left: .25em; }
+
+  @keyframes pop {
+    0%   { opacity: 0; transform: translateY(0) scale(.4) rotate(var(--tilt)); }
+    12%  { opacity: 1; transform: translateY(-10px) scale(1.1) rotate(var(--tilt)); }
+    25%  { transform: translateY(-20px) scale(1) rotate(var(--tilt)); }
+    100% { opacity: 0; transform: translateY(-90px) scale(1) rotate(var(--tilt)); }
+  }
+
+  /* Hearts with "sorry" inside that keep floating up from the moment the page opens */
+  .float-heart {
+    position: fixed;
+    z-index: 0;
+    bottom: -90px;
+    pointer-events: none;
+    display: grid;
+    place-items: center;
+    opacity: 0;
+    animation: floatUp var(--dur) linear forwards;
+  }
+  .float-heart svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .float-heart span {
+    position: relative;
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    color: #fff;
+    margin-top: -.15em;
+  }
+
+  @keyframes floatUp {
+    0%   { opacity: 0; transform: translate(0, 0) scale(.5); }
+    8%   { opacity: .9; }
+    50%  { transform: translate(var(--drift), -55vh) scale(1); }
+    85%  { opacity: .9; }
+    100% { opacity: 0; transform: translate(calc(var(--drift) * -1), -118vh) scale(1.05); }
+  }
+
+  .hidden { display: none; }
+
+  @keyframes popfade { 0%, 100% { opacity: 0; } 15%, 80% { opacity: 1; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .glow, main > * { animation: none; }
+    .pop { animation-duration: 3.2s; animation-name: popfade; }
+    .float-heart { animation-name: popfade; animation-duration: 5s; bottom: auto; top: var(--y); }
+    body, .glow { transition: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div>
+
+  <main>
+    <h1>sorry</h1>
+
+    <p class="message" id="message"></p>
+    <p class="sign" id="sign"></p>
+
+    <button class="spread" id="spread"><span class="heart">&#9829;</span>sorry</button>
+
+    <div id="choices">
+      <p class="ask"></p>
+      <div class="actions">
+        <button class="yes" id="yes">Haan, maaf kiya</button>
+        <button class="later" id="later">love you janu </button>
+      </div>
+    </div>
+
+    <p class="reply" id="reply" aria-live="polite"></p>
+
+    <!-- 🎵 SONGS SECTION: tracks are added in the CONFIG.tracks list in the script below -->
+    <section class="songs" id="songs" aria-label="Recorded songs">
+      <p class="intro">songs for you maam .</p>
+      <div id="tracklist"></div>
+    </section>
+  </main>
+
+<script>
+  // ✏️ EDIT THESE
+  const CONFIG = {
+    to: "You",                // who you're apologizing to
+    from: "Me",               // your name
+
+    message:
+      "I'm genuinely sorry for everything. I never intended to hurt you or make you feel bad." +
+       "I understand that my actions or words may have disappointed you," +
+       "and I take responsibility for that." +
+       "I know that simply saying sorry cannot fix everything, but I truly regret what happened." +
+        "I value you and our relationship, and I don't want a misunderstanding or my mistake to create distance between us." +
+        "I'll try my best to make things right through my actions, not just my words. " + 
+        "I hope you can forgive me. Once again, I'm truly sorry.",
+
+    laterReply:
+      "love you too janu .",
+    yesReply:
+      "Thank you. Ab se main apna dhyan aur apni expectations dono sambhalunga.",
+
+    // 🎧 ADD YOUR RECORDED SONGS HERE
+    // 1. Make a folder called "songs" in the same place as this sorry.html file.
+    // 2. Put your audio files inside it (mp3 works best, m4a / wav also fine).
+    // 3. Add one line per song below: title is what she sees, src is the file path.
+    tracks: [
+    { title: "Bikhra", src: "songs/aap-k-liye.m4a.mp4" },
+  { title: "Phir",       src: "songs/phir.m4a.mp4" },
+ 
+  // { title: "Bikhra",   src: "songs/bikhra.m4a" },  // is line se // hata kar use karna jab Bikhra ki file ready ho
+],
+  };
+
+  document.title = "I'm sorry, " + CONFIG.to;
+  document.getElementById("message").textContent = CONFIG.message;
+  document.getElementById("sign").textContent = "– " + CONFIG.from;
+
+  const reply = document.getElementById("reply");
+
+  // Build the song list. Only one song plays at a time.
+  const list = document.getElementById("tracklist");
+  let current = null;
+
+  if (!CONFIG.tracks.length) document.getElementById("songs").classList.add("hidden");
+
+  CONFIG.tracks.forEach(t => {
+    const audio = new Audio(t.src);
+    audio.preload = "none";
+
+    const row = document.createElement("button");
+    row.className = "track";
+    row.innerHTML = '<span class="icon">&#9654;</span><span></span>';
+    row.lastChild.textContent = t.title;
+    const icon = row.firstChild;
+
+    const reset = () => { row.classList.remove("playing"); icon.innerHTML = "&#9654;"; };
+    audio.addEventListener("ended", reset);
+
+    row.addEventListener("click", () => {
+      if (current && current.audio !== audio) {
+        current.audio.pause();
+        current.reset();
+      }
+      if (audio.paused) {
+        audio.play();
+        row.classList.add("playing");
+        icon.innerHTML = "&#10074;&#10074;";
+        current = { audio, reset };
+      } else {
+        audio.pause();
+        reset();
+      }
+    });
+
+    list.appendChild(row);
+  });
+
+  // 10 "sorry" words with hearts pop up all over the page
+  const POP_WORDS = ["sorry", "sorry", "sorry", "sorry", "sorry", "sorry", "sorry", "sorry", "sorry", "sorry"];
+
+  document.getElementById("spread").addEventListener("click", () => {
+    POP_WORDS.forEach((word, i) => {
+      const el = document.createElement("span");
+      el.className = "pop";
+      el.innerHTML = word + '<span class="heart">&#9829;</span>';
+      el.style.left = (8 + Math.random() * 84) + "vw";
+      el.style.top = (12 + Math.random() * 76) + "vh";
+      el.style.fontSize = (1.4 + Math.random() * 1.8) + "rem";
+      el.style.setProperty("--tilt", (Math.random() * 20 - 10) + "deg");
+      el.style.animationDelay = (i * 0.08) + "s";
+      document.body.appendChild(el);
+      el.addEventListener("animationend", () => el.remove());
+    });
+  });
+
+  // Continuous "sorry" hearts, start as soon as the page opens
+  const HEART_COLORS = ["#e58a93", "#e9a39b", "#8d9bc4", "#d9626a"];
+  const HEART_PATH = "M16 29C2 18 0 11 0 8a8 8 0 0 1 16-3 8 8 0 0 1 16 3c0 3-2 10-16 21z";
+
+  function spawnHeart() {
+    if (document.hidden) return;
+    if (document.querySelectorAll(".float-heart").length > 22) return;
+
+    const size = 62 + Math.random() * 56;
+    const el = document.createElement("div");
+    el.className = "float-heart";
+    el.style.width = size + "px";
+    el.style.height = size * 0.92 + "px";
+    el.style.left = (3 + Math.random() * 94) + "vw";
+    el.style.setProperty("--y", (8 + Math.random() * 80) + "vh");
+    el.style.setProperty("--dur", (7 + Math.random() * 5) + "s");
+    el.style.setProperty("--drift", (Math.random() * 80 - 40) + "px");
+    el.style.fontSize = size * 0.24 + "px";
+
+    const color = HEART_COLORS[Math.floor(Math.random() * HEART_COLORS.length)];
+    el.innerHTML =
+      '<svg viewBox="0 0 32 29" aria-hidden="true"><path d="' + HEART_PATH + '" fill="' + color + '" fill-opacity=".85"/></svg>' +
+      "<span>sorry</span>";
+
+    document.body.appendChild(el);
+    el.addEventListener("animationend", () => el.remove());
+  }
+
+  // a small first wave, then one new heart every ~0.7s
+  for (let i = 0; i < 6; i++) setTimeout(spawnHeart, i * 250);
+  setInterval(spawnHeart, 700);
+
+  document.getElementById("later").addEventListener("click", () => {
+    reply.textContent = CONFIG.laterReply;
+  });
+
+  document.getElementById("yes").addEventListener("click", () => {
+    document.getElementById("choices").classList.add("hidden");
+    document.body.classList.add("forgiven");
+    reply.textContent = CONFIG.yesReply;
+  });
+</script>
+</body>
+</html>
